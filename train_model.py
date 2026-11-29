@@ -17,10 +17,11 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 
 
-dataframe = pd.read_csv("data/weather_API_recommendation_system/weather_data.csv")
+dataframe = pd.read_csv("data/weather_data.csv", keep_default_na=False)
 
-
+# Input features
 X = dataframe[["temperature", "humidity", "precipitation"]]
+# Classifications
 Y = dataframe["clothing"]
 
 
@@ -47,7 +48,7 @@ preprocessor = ColumnTransformer(
     transformers=[
         (
             "precipitation",
-            OneHotEncoder(handle_unknown="ignore"),
+            OneHotEncoder(handle_unknown="error"),
             ["precipitation"]
         )
     ],
@@ -66,8 +67,9 @@ model = Pipeline([
 
 model.fit(X, Y)
 
-
+# Create models directory if it doesn't exist
 Path("models").mkdir(exist_ok=True)
+# Saves trained model
 jl.dump(model, "model/clothing_model.joblib")
 
 
