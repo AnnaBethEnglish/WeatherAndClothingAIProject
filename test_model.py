@@ -10,7 +10,7 @@ model = jl.load("model/clothing_model.joblib")
 
 
 # This loads in the testing dataset
-dataframe = pd.read_csv("data/")
+dataframe = pd.read_csv("data/", keep_default_na=False)
 
 
 weather_data_test = dataframe[["temperature", "humidity", "precipitation"]]
