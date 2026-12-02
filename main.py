@@ -1,6 +1,5 @@
 import pandas as pd
 import joblib as jl
-import requests as req
 
 
 import tkinter as tk
@@ -52,25 +51,40 @@ def fetch_and_predict(city, state):
         weather_df = pd.DataFrame([{
             "temperature": weather["temperature"],
             "humidity": weather["humidity"],
-            "precipitation_mm": weather["condition"]
+            "precipitation_mm": weather["precipitation_mm"]
         }])
 
 
-        # Predict clothing category
+        # Predict all three clothing categories
         prediction = model.predict(weather_df)[0]
+
+        # Retrieve individual recommendations
+        clothing_based_on_temperature = prediction[0]
+        clothing_based_on_humidity = prediction[1]
+        clothing_based_on_precipitation = prediction[2]
 
 
         result = (
             f"Weather for {city}, {state}\n\n"
             f"Temperature: {weather['temperature']}°F\n"
             f"Humidity: {weather['humidity']}%\n"
-            f"Condition: {weather['condition']}\n\n"
-            f"Recommended Clothing:\n{prediction}"
+            f"Condition: {weather['precipitation_mm']}\n\n"
+            
+            f"Recommended Clothing:\n\n"
+            f"Clothing Recommendation Based On Temperature:\n"
+            f"{clothing_based_on_temperature}\n\n"
+            f"Clothing Recommendation Based On Humidity:\n"
+            f"{clothing_based_on_humidity}\n\n"
+            f"Clothing Recommendation Based On Precipitation (rain or snow):\n"
+            f"{clothing_based_on_precipitation}\n\n"
         )
 
 
     except Exception as error:
-        result = f"Unable to get recommendation:\n{error}"
+        result = (
+            f"Unable to get recommendation:\n"
+            f"{error}"
+        )
 
 
     # Update Tkinter widgets on the main GUI thread
@@ -83,7 +97,7 @@ def display_result(result):
 # Create application window
 root = tk.Tk()
 root.title("Clothing Recommendation AI")
-root.geometry("450x450")
+root.geometry("500x650")
 
 
 # Main frame
@@ -102,14 +116,12 @@ title_label.pack(pady=15)
 # City input
 ttk.Label(frame, text="Enter your city:").pack()
 
-
 city_entry = ttk.Entry(frame, width=35)
 city_entry.pack(pady=5)
 
 
 # State input
 ttk.Label(frame, text="Enter your state:").pack()
-
 
 state_entry = ttk.Entry(frame, width=35)
 state_entry.pack(pady=5)
