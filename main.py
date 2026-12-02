@@ -52,7 +52,7 @@ def fetch_and_predict(city, state):
         weather_df = pd.DataFrame([{
             "temperature": weather["temperature"],
             "humidity": weather["humidity"],
-            "condition": weather["condition"]
+            "precipitation_mm": weather["condition"]
         }])
 
 
