@@ -21,8 +21,8 @@ dataframe = pd.read_csv("data/weather_data.csv", keep_default_na=False)
 
 # Input features
 X = dataframe[["temperature", "humidity", "precipitation"]]
-# Classifications
-Y = dataframe["clothing"]
+# Clothing Classifications
+Y = dataframe[["clothing_based_on_temperature", "clothing_based_on_humidity", "clothing_based_on_precipitation"]]
 
 
 # I originally had this, but I made a bunch of changes once I realized that
