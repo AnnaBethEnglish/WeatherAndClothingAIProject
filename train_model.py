@@ -17,30 +17,12 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 
 
-dataframe = pd.read_csv("data/weather_data.csv", keep_default_na=False)
+dataframe = pd.read_csv("data/training_data.csv", keep_default_na=False)
 
 # Input features
-X = dataframe[["temperature", "humidity", "precipitation"]]
+weather_data = dataframe[["temperature", "humidity", "precipitation"]]
 # Clothing Classifications
-Y = dataframe[["clothing_based_on_temperature", "clothing_based_on_humidity", "clothing_based_on_precipitation"]]
-
-
-# I originally had this, but I made a bunch of changes once I realized that
-# I needed to implement more functionality to make the model work with data
-# retrieval from the API.
-#model = DecisionTreeClassifier(max_depth=5, random_state=42)
-
-
-# model.fit(X, Y)
-
-
-#jl.dump(
-    #{"model": model, "features": list(X.columns)},
-    #"model/clothing_model.joblib"
-#)
-
-
-#print("Model trained and saved!")
+clothing_data = dataframe[["clothing_based_on_temperature", "clothing_based_on_humidity", "clothing_based_on_precipitation"]]
 
 
 # This is the updated code
@@ -59,16 +41,16 @@ preprocessor = ColumnTransformer(
 model = Pipeline([
     ("preprocessor", preprocessor),
     ("classifier", DecisionTreeClassifier(
-        max_depth=5,
         random_state=42
     ))
 ])
 
 
-model.fit(X, Y)
+model.fit(weather_data, clothing_data)
 
 # Create models directory if it doesn't exist
 Path("models").mkdir(exist_ok=True)
+
 # Saves trained model
 jl.dump(model, "model/clothing_model.joblib")
 
